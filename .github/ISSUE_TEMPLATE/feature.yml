@@ -1,0 +1,32 @@
+name: Feature
+description: Add a CivicPulse feature
+title: "[Feature] "
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: User outcome
+      description: What should the user be able to do?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List the conditions that prove the feature is complete.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Frontend
+        - Backend
+        - AI
+        - Maps
+        - Admin
+        - Infrastructure
+    validations:
+      required: true
+

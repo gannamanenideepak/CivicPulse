@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: civicpulse-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: civicpulse
+      POSTGRES_USER: civicpulse
+      POSTGRES_PASSWORD: civicpulse
+    ports:
+      - "5432:5432"
+    volumes:
+      - civicpulse_pgdata:/var/lib/postgresql/data
+
+volumes:
+  civicpulse_pgdata:
+
