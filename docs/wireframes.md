@@ -6,7 +6,7 @@ These are low fidelity screen layouts for review. They are not implemented yet. 
 
 ```text
 ┌─────────────────────────────────┐
-│ CivicPulse              EN | తె │
+│ CivicPulse       [ English | తెలుగు ]│
 │                                 │
 │ Report a civic issue near you   │
 │ We use your location to find    │
@@ -26,7 +26,7 @@ These are low fidelity screen layouts for review. They are not implemented yet. 
 │ Detected position ± accuracy    │
 │ ┌─────────────────────────────┐ │
 │ │ Map with draggable pin      │ │
-│ │             📍              │ │
+│ │   bin ▣     📍     bin ▣    │ │
 │ └─────────────────────────────┘ │
 │ City and ward (auto detected)   │
 │ [ Confirm this location ]       │
@@ -38,9 +38,10 @@ These are low fidelity screen layouts for review. They are not implemented yet. 
 ```text
 ┌─────────────────────────────────┐
 │ What is the problem?            │
-│ [ Type description           ]  │
-│ [ 🎙 Record voice ] [ Add photo ]│
-│ Transcript (editable)           │
+│ [ Transcript appears here    ]  │
+│ [ as you speak; type optional ] │
+│ [ 🎙 Speak ] [ Photo ] [ Video ] │
+│ Media-only report is allowed    │
 │                                 │
 │ AI suggestion                  │
 │ Category • priority • action    │
@@ -54,7 +55,7 @@ These are low fidelity screen layouts for review. They are not implemented yet. 
 ┌─────────────────────────────────┐
 │ Small safe litter?              │
 │ Nearest verified dustbin 180 m  │
-│ [ Show on map ] [ Report full ] │
+│ [ Route on map ] [ Report full ]│
 │                                 │
 │ Other civic issue?              │
 │ Review pin, description, image  │
@@ -63,6 +64,8 @@ These are low fidelity screen layouts for review. They are not implemented yet. 
 ```
 
 Do not instruct someone to pick up sharp, contaminated, or hazardous material. The resident may always choose to report the issue.
+
+In production, a location outside verified GHMC and Vijayawada boundaries shows a coverage message and disables complaint submission. The local development preview can be used from Karnal with an explicit simulation banner.
 
 ## Complaint tracking and verification
 

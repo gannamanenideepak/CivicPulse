@@ -44,3 +44,7 @@ Create a reproducible foundation before feature development begins.
 3. Create the eight starter GitHub issues listed above. The connected GitHub integration could not create them due to an issue-write permission error.
 4. Agree that `main` holds reviewed work and each task is developed in its own feature branch.
 
+## Week 1 handoff
+
+The student-led Week 1 foundation is complete. Collaborator invitation, second-laptop verification, and team review are scheduled for Week 2 because the second student is currently unavailable. These items remain open and should be completed before shared feature development.
+

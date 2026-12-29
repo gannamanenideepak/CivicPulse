@@ -4,12 +4,13 @@ These flows guide Week 1 wireframes. They describe intended behavior; only the l
 
 ## Citizen
 
-1. **Entry and permission:** Explain the reason for location access. Request the browser permission. On denial, show retry and browser settings guidance. Do not open reporting until location is available.
-2. **Map and pin:** Center on detected position. Show accuracy and a draggable pin. Confirm the issue location. If coordinates fall outside GHMC or Vijayawada coverage, explain that the pilot does not cover the location.
-3. **Describe issue:** Allow text, microphone recording, and image. Show transcript for correction before submitting. Keep form labels in Telugu and English.
-4. **AI suggestion:** Show category, situation summary, and suggested action. The resident can correct the description or category. Small litter leads to safe disposal guidance and nearest registered dustbin; a full or damaged bin leads to a complaint.
-5. **Review and submit:** Show location, description, category, and evidence. After submission, show the complaint ID and timeline.
-6. **Track and verify:** Show status, updates, and resolution evidence. The resident can accept, partially accept, or reject a claimed resolution.
+1. **Language then location:** Let the resident choose English or Telugu on the first screen, before the location request. Explain why location is needed. On denial, show retry and browser settings guidance.
+2. **Coverage check:** Detect coordinates automatically. In production, continue only if the confirmed location lies within a verified GHMC or Vijayawada service boundary. A development-only preview may let the project team test from Karnal, but must never create a real complaint against a false city location.
+3. **Map and pin:** Center on detected position. Show accuracy, a draggable issue pin, and registered dustbins as distinct icons on this same map. Confirm the issue location. Do not allow the pin to bypass the coverage check.
+4. **Describe issue:** Let the resident capture or upload a photo or video, speak, and optionally type a description. While speaking, show interim Telugu or English transcription in the same editable text box. Confirm the final transcript before analysis. A clear photo alone is sufficient input.
+5. **AI suggestion:** After the resident provides evidence, classify category, situation, and recommended action. The resident can correct the suggestion. Small safe litter leads to optional disposal guidance and the nearest registered dustbin on the map; a full or damaged bin leads to a complaint.
+6. **Review and submit:** Show location, media, transcript or optional text, category, and recommendation. After submission, show the complaint ID and timeline.
+7. **Track and verify:** Show status, updates, and resolution evidence. The resident can accept, partially accept, or reject a claimed resolution.
 
 ## Admin
 
@@ -26,4 +27,6 @@ These flows guide Week 1 wireframes. They describe intended behavior; only the l
 - Preserve a visible text input path if microphone access fails.
 - AI guidance is advisory. Do not tell a user to touch sharp, contaminated, or hazardous waste.
 - Show the detected location accuracy and let the resident adjust the issue pin.
+- Keep the language switch visible on the entry screen before location permission.
+- A media-only report is valid if the AI can identify an actionable issue; if uncertain, ask one short clarifying question.
 
