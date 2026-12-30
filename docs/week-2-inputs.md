@@ -14,6 +14,8 @@ These decisions update the earlier wireframes. Implementation and testing remain
 ## Entry and languages
 
 - Place the English/Telugu language switch on the first screen, before the location permission button and map.
+- After location permission, show an approximate nearby area and city, such as “Near Thandrapadu, Kurnool.” Outside the pilot, show a localized “coming soon” message rather than raw coordinates. Place names depend on map data and may be approximate.
+- The place lookup uses a configurable self-hosted reverse geocoder. Round coordinates before lookup, cache responses, and display OpenStreetMap attribution when OSM data is used. Do not send user coordinates to a public third-party geocoder without a separate privacy decision. The preview reports that naming is unavailable until a geocoder is configured. Production enforces pilot boundaries independently of place names.
 - Translate navigation, permissions, errors, form labels, status messages, and AI explanations.
 - Preserve the chosen language through the full flow.
 
@@ -40,6 +42,7 @@ These decisions update the earlier wireframes. Implementation and testing remain
 2. With production configuration, Karnal coordinates are rejected by both frontend flow and API.
 3. With production configuration, a confirmed pin inside a verified pilot boundary is accepted.
 4. The entry screen can switch between English and Telugu before location permission.
+4a. Outside the pilot, the entry screen shows an approximate area and city plus “coming soon” in the selected UI language.
 5. A photo-only report can reach AI analysis without typed text.
 6. Spoken Telugu and English appear progressively in the editable description field.
 7. Dustbin markers appear on the location-confirmation map and the nearest eligible bin can be selected.
