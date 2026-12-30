@@ -2,7 +2,7 @@
 
 CivicPulse is a location-aware civic complaint and accountability platform for Phase 1. The planned product supports GHMC Hyderabad and Vijayawada through a web interface with mandatory location access, Telugu and English voice input, AI-assisted situation analysis, nearest-dustbin guidance, complaint tracking, and one admin dashboard.
 
-The current repository is a Week 1 starter. The landing screen and API health endpoint are scaffolds; reporting, maps, voice, and AI workflows are not implemented yet.
+Week 2 adds email sign-in, protected citizen and admin areas, English/Telugu messages, a PostGIS migration, and labeled demo catalog records. The landing screen can show a nearby place name when a self-hosted Nominatim geocoder is configured. Reporting, maps, voice, and AI workflows are scheduled for later weeks.
 
 ## Phase 1 principles
 
@@ -24,7 +24,7 @@ docs           Product and engineering notes
 
 ## Local setup
 
-1. Copy `.env.example` to `.env`.
+1. Copy `.env.example` to `.env`. Keep real passwords and API keys in this ignored local file.
 2. Start PostgreSQL with PostGIS:
 
    ```bash
@@ -38,20 +38,31 @@ docs           Product and engineering notes
    python3 -m venv .venv
    source .venv/bin/activate
    pip install -r requirements.txt
+   set -a; source ../../.env; set +a
+   alembic upgrade head
+   python -m app.seed
    uvicorn app.main:app --reload --port 8000
    ```
+
+   The seed creates two pilot city records and clearly marked demo wards, departments, and bins. It leaves all jurisdiction boundaries unverified. To create a local admin, set `CIVICPULSE_ADMIN_EMAIL` and a 12+ character `CIVICPULSE_ADMIN_PASSWORD` in `.env` before running the seed. Existing admin credentials are never overwritten by the seed.
 
 4. Start the web application after its dependencies are installed:
 
    ```bash
    cd apps/web
-   npm install
+   npm ci
    npm run dev
    ```
+
+   To enable readable place names, set `REVERSE_GEOCODER_URL` in `apps/web/.env.local` to the base URL of a self-hosted Nominatim instance and restart the web app. The location screen otherwise explains that place naming is unavailable. The app does not send a user's location to a public geocoder by default.
+
+5. Open the web app and create a citizen account from the sign-in screen. Open `/admin` only after signing in with the seeded admin credentials. The API checks the role on every admin request. Email/password is a free development login; production authentication, rate limits, and verified location boundaries remain release gates.
 
 ## Week 1 target
 
 The Week 1 target is a reproducible repository with a running web shell, a running API health endpoint, a PostGIS development database, and the initial domain model documented before feature implementation begins.
 
 See [the data model](docs/data-model.md), [screen flows](docs/screen-flows.md), and [Week 1 checklist](docs/week-1-scope.md). No API keys, phone numbers, or real citizen data belong in Git.
+
+See [Week 2 delivery](docs/week-2-delivery.md) for the implemented scope and checks.
 

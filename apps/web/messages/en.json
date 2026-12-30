@@ -1,0 +1,64 @@
+{
+  "common": {
+    "app": "CivicPulse",
+    "english": "English",
+    "telugu": "తెలుగు",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "home": "Home"
+  },
+  "entry": {
+    "title": "Report civic issues with your location and voice.",
+    "subtitle": "CivicPulse is being built for GHMC Hyderabad and Vijayawada.",
+    "button": "Allow location access",
+    "waiting": "Finding your location…",
+    "naming": "Finding the nearby place…",
+    "permission": "Allow location to see whether CivicPulse is available near you.",
+    "unsupported": "This browser does not support location access.",
+    "denied": "Location access is unavailable. Please enable it in browser settings and try again.",
+    "unavailable": "We found your location, but could not identify the nearby place. Please try again.",
+    "notConfigured": "Your location was detected. Nearby place names will appear once the map service is connected.",
+    "near": "Near",
+    "soon": "CivicPulse is coming soon to your area.",
+    "pilot": "CivicPulse is preparing to launch in your area.",
+    "coverage": "Our first pilot covers GHMC Hyderabad and Vijayawada.",
+    "attribution": "Place names © OpenStreetMap contributors",
+    "account": "Sign in or create an account"
+  },
+  "login": {
+    "title": "Your CivicPulse account",
+    "subtitle": "Use your email while the free pilot is in development.",
+    "email": "Email address",
+    "password": "Password",
+    "passwordHint": "At least 12 characters",
+    "signIn": "Sign in",
+    "register": "Create account",
+    "switchToRegister": "New here? Create an account",
+    "switchToLogin": "Already registered? Sign in",
+    "invalid": "Invalid email or password.",
+    "exists": "This email is already registered.",
+    "validation": "Check your email and use a password of at least 12 characters.",
+    "server": "The server is unavailable. Please try again."
+  },
+  "citizen": {
+    "title": "Citizen area",
+    "welcome": "Signed in as {email}",
+    "intro": "Your account is ready. The location map and complaint form are scheduled for the next build.",
+    "cities": "Pilot city records",
+    "unverified": "Service boundary pending verification",
+    "catalogError": "City information is unavailable."
+  },
+  "admin": {
+    "title": "Admin area",
+    "intro": "Role-protected administration foundation. Complaint tools arrive in a later build.",
+    "citizens": "Citizens",
+    "cities": "Cities",
+    "demoWards": "Demo wards",
+    "demoBins": "Demo bins",
+    "complaints": "Complaints",
+    "dataNote": "Demo wards and bins are sample data, not verified public locations.",
+    "summaryError": "Admin summary is unavailable."
+  }
+}
