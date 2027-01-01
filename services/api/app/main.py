@@ -19,12 +19,14 @@ from .auth import (
     verify_password,
 )
 from .db import get_engine
+from .locations import router as locations_router
 
 app = FastAPI(
     title="CivicPulse API",
     version="0.2.0",
     description="Location-aware civic complaint and accountability API",
 )
+app.include_router(locations_router)
 
 allowed_origins = [
     origin.strip()
