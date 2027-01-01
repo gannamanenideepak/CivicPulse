@@ -8,12 +8,14 @@
 - Registered bins appear on the same map as square markers. The API orders bins by geographic distance and identifies the nearest one. Real results require active, non-demo bins with `available` status and a verification date.
 - Local development can preview either pilot city using fixed sample coordinates **after GPS permission**. Sample ward and bin records are labeled throughout. Demo endpoints return 404 unless `APP_ENV=development`; a moved sample pin outside its vicinity becomes unsupported. There is no complaint submission path in this preview.
 - English and Telugu text covers the new location flow.
+- If a browser has WebGL disabled, an accessible coordinate grid keeps the movable pin and bin positions usable. This fallback is labeled as a coordinate preview, not a street map.
 
 ## Local verification
 
 - Next.js TypeScript check and production build pass.
 - API module compilation and production-mode demo rejection check pass.
 - Live PostGIS queries: Kurnool and unverified real Hyderabad are unsupported; both demo city points resolve to the labeled demo ward and bin; a far-away demo point is unsupported.
+- Browser preview in Telugu: GPS permission, out-of-coverage state, labeled Hyderabad sample, bin marker, keyboard pin movement, 85 m updated bin distance, and location confirmation all worked with WebGL disabled.
 
 ## Data and infrastructure still needed
 

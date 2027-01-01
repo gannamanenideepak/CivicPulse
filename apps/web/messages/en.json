@@ -42,6 +42,7 @@
     ,"demoIntro": "Developers: preview with sample coordinates after granting GPS access."
     ,"sampleHyderabad": "Preview Hyderabad"
     ,"sampleVijayawada": "Preview Vijayawada"
+    ,"fallbackMap": "Coordinate map: drag the red pin or use arrow keys. Street map requires WebGL."
   },
   "login": {
     "title": "Your CivicPulse account",

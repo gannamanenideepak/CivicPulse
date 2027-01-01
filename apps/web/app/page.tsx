@@ -121,7 +121,7 @@ export default function HomePage() {
               {wardName && <p><strong>{t("ward")}:</strong> {wardName}</p>}
               <p className="coverage-note">{t("mapHint")}</p>
               <IssueMap key={demoCity ?? "live"} point={point} bins={coverage?.bins ?? []}
-                onMove={(moved) => void resolvePoint(moved, demoCity)} binLabel={t("bin")} />
+                onMove={(moved) => void resolvePoint(moved, demoCity)} binLabel={t("bin")} fallbackLabel={t("fallbackMap")} />
               {!process.env.NEXT_PUBLIC_MAP_STYLE_URL && <p className="coverage-note">{t("mapBackground")}</p>}
               {coverage?.nearest_bin && <p>{t("nearestBin", { metres: coverage.nearest_bin.distance_m })} {coverage.nearest_bin.is_demo && t("sampleBin")}</p>}
               <button className="primary-button" disabled={!coverage || coverage.coverage === "unsupported" || lookupError}
