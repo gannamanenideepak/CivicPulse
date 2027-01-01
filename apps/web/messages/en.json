@@ -26,6 +26,22 @@
     "coverage": "Our first pilot covers GHMC Hyderabad and Vijayawada.",
     "attribution": "Place names © OpenStreetMap contributors",
     "account": "Sign in or create an account"
+    ,"accuracy": "GPS accuracy: about {metres} m"
+    ,"lookupError": "Could not check service coverage. Try again when the API is running."
+    ,"demoBanner": "DEMO PREVIEW — Sample location and sample bins. No complaint can be submitted."
+    ,"city": "City"
+    ,"ward": "Ward"
+    ,"mapHint": "Drag the red pin to the issue location. Square markers show registered bins."
+    ,"mapBackground": "Map background is not connected yet; the pin and bin positions still work."
+    ,"bin": "Dustbin"
+    ,"nearestBin": "Nearest listed bin: {metres} m away."
+    ,"sampleBin": "Sample data; do not use for disposal."
+    ,"confirmPin": "Confirm issue location"
+    ,"demoConfirmed": "Sample location confirmed. Reporting starts in Week 4."
+    ,"confirmed": "Location confirmed. Reporting starts in Week 4."
+    ,"demoIntro": "Developers: preview with sample coordinates after granting GPS access."
+    ,"sampleHyderabad": "Preview Hyderabad"
+    ,"sampleVijayawada": "Preview Vijayawada"
   },
   "login": {
     "title": "Your CivicPulse account",

@@ -67,6 +67,13 @@ h1 { color: var(--navy); font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.05;
 .stat { border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: grid; gap: 5px; }
 .stat strong { font-size: 1.8rem; color: var(--navy); }
 .stat span { font-size: 0.85rem; color: var(--muted); }
+.location-card { width: min(900px, 100%); }
+.issue-map { width: 100%; height: min(55vh, 480px); min-height: 300px; border: 1px solid var(--border); border-radius: 12px; margin-top: 16px; overflow: hidden; }
+.bin-marker { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 7px; background: #086f83; color: white; border: 2px solid white; box-shadow: 0 2px 8px #1235; font-size: 20px; cursor: pointer; }
+.demo-banner { padding: 10px 12px; border-radius: 8px; background: #fff3d5; color: #694b00; font-weight: 700; }
+.demo-actions { padding-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.demo-actions p { width: 100%; }
+.demo-actions button { border: 1px solid var(--blue); background: white; color: var(--blue); border-radius: 8px; padding: 10px 12px; font: inherit; cursor: pointer; }
 
 @media (max-width: 540px) {
   .hero-card { padding: 24px; }

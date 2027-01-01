@@ -2,7 +2,7 @@
 
 CivicPulse is a location-aware civic complaint and accountability platform for Phase 1. The planned product supports GHMC Hyderabad and Vijayawada through a web interface with mandatory location access, Telugu and English voice input, AI-assisted situation analysis, nearest-dustbin guidance, complaint tracking, and one admin dashboard.
 
-Week 2 adds email sign-in, protected citizen and admin areas, English/Telugu messages, a PostGIS migration, and labeled demo catalog records. The landing screen can show a nearby place name when a self-hosted Nominatim geocoder is configured. Reporting, maps, voice, and AI workflows are scheduled for later weeks.
+Week 2 adds email sign-in, protected citizen and admin areas, English/Telugu messages, a PostGIS migration, and labeled demo catalog records. Week 3 adds a GPS-led MapLibre pin preview, server-side coverage checks, and nearby-bin lookup. The landing screen can show a nearby place name when a self-hosted Nominatim geocoder is configured. Complaint submission, voice, and AI workflows are scheduled for later weeks.
 
 ## Phase 1 principles
 
@@ -54,7 +54,7 @@ docs           Product and engineering notes
    npm run dev
    ```
 
-   To enable readable place names, set `REVERSE_GEOCODER_URL` in `apps/web/.env.local` to the base URL of a self-hosted Nominatim instance and restart the web app. The location screen otherwise explains that place naming is unavailable. The app does not send a user's location to a public geocoder by default.
+   To enable readable place names, set `REVERSE_GEOCODER_URL` in `apps/web/.env.local` to the base URL of a self-hosted Nominatim instance and restart the web app. To enable street imagery, set `NEXT_PUBLIC_MAP_STYLE_URL` to a self-hosted MapLibre style. Without it, the map displays the pin and bins over a plain background. The app does not send a user's location to a public geocoder or tile service by default.
 
 5. Open the web app and create a citizen account from the sign-in screen. Open `/admin` only after signing in with the seeded admin credentials. The API checks the role on every admin request. Email/password is a free development login; production authentication, rate limits, and verified location boundaries remain release gates.
 
@@ -65,4 +65,6 @@ The Week 1 target is a reproducible repository with a running web shell, a runni
 See [the data model](docs/data-model.md), [screen flows](docs/screen-flows.md), and [Week 1 checklist](docs/week-1-scope.md). No API keys, phone numbers, or real citizen data belong in Git.
 
 See [Week 2 delivery](docs/week-2-delivery.md) for the implemented scope and checks.
+
+See [Week 3 delivery](docs/week-3-delivery.md) for the location flow, local preview, checks, and release gates.
 
