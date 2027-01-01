@@ -42,7 +42,9 @@
     ,"demoIntro": "Developers: preview with sample coordinates after granting GPS access."
     ,"sampleHyderabad": "Preview Hyderabad"
     ,"sampleVijayawada": "Preview Vijayawada"
-    ,"fallbackMap": "Coordinate map: drag the red pin or use arrow keys. Street map requires WebGL."
+    ,"loadMap": "Load street map (OpenStreetMap)"
+    ,"mapPrivacy": "Loading the street map shares the approximate map area with OpenStreetMap. Your exact issue pin is not sent to the tile server."
+    ,"mapLabel": "Street map with a movable issue pin and registered dustbins"
   },
   "login": {
     "title": "Your CivicPulse account",

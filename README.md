@@ -2,7 +2,7 @@
 
 CivicPulse is a location-aware civic complaint and accountability platform for Phase 1. The planned product supports GHMC Hyderabad and Vijayawada through a web interface with mandatory location access, Telugu and English voice input, AI-assisted situation analysis, nearest-dustbin guidance, complaint tracking, and one admin dashboard.
 
-Week 2 adds email sign-in, protected citizen and admin areas, English/Telugu messages, a PostGIS migration, and labeled demo catalog records. Week 3 adds a GPS-led MapLibre pin preview, server-side coverage checks, and nearby-bin lookup. The landing screen can show a nearby place name when a self-hosted Nominatim geocoder is configured. Complaint submission, voice, and AI workflows are scheduled for later weeks.
+Week 2 adds email sign-in, protected citizen and admin areas, English/Telugu messages, a PostGIS migration, and labeled demo catalog records. Week 3 adds a GPS-led Leaflet street map, a movable issue pin, server-side coverage checks, and nearby-bin lookup. The landing screen can show a nearby place name when a self-hosted Nominatim geocoder is configured. Complaint submission, voice, and AI workflows are scheduled for later weeks.
 
 ## Phase 1 principles
 
@@ -54,7 +54,7 @@ docs           Product and engineering notes
    npm run dev
    ```
 
-   To enable readable place names, set `REVERSE_GEOCODER_URL` in `apps/web/.env.local` to the base URL of a self-hosted Nominatim instance and restart the web app. To show streets and landmarks, set `NEXT_PUBLIC_MAP_STYLE_URL` to a self-hosted MapLibre style. Without it, the map displays the pin and bins over a plain background. Browsers with WebGL disabled use a labeled coordinate grid. The app does not send a user's location to a public geocoder or tile service by default.
+   To enable readable place names, set `REVERSE_GEOCODER_URL` in `apps/web/.env.local` to the base URL of a self-hosted Nominatim instance and restart the web app. Leaflet shows OpenStreetMap street tiles for fixed demo cities, or for a live location after the resident chooses **Load street map**. This shares the approximate visible map area with OpenStreetMap. Set `NEXT_PUBLIC_MAP_TILE_URL` to a tile server you control before scaling the service. The app does not send the exact issue pin to the tile server.
 
 5. Open the web app and create a citizen account from the sign-in screen. Open `/admin` only after signing in with the seeded admin credentials. The API checks the role on every admin request. Email/password is a free development login; production authentication, rate limits, and verified location boundaries remain release gates.
 

@@ -46,10 +46,12 @@ def seed() -> None:
             exists = connection.execute(
                 text(
                     "SELECT id FROM dustbins WHERE city_id = :city_id AND ward_id = :ward_id "
-                    "AND is_demo = true LIMIT 1"
+                    "AND is_demo = true ORDER BY id LIMIT 1"
                 ),
                 {"city_id": city_id, "ward_id": ward_id},
             ).first()
+            # Keep sample bin separate from the issue pin so both are visible.
+            sample_lon, sample_lat = lon + 0.0012, lat + 0.0011
             if not exists:
                 connection.execute(
                     text(
@@ -57,7 +59,15 @@ def seed() -> None:
                         "VALUES (:city_id, :ward_id, "
                         "ST_SetSRID(ST_MakePoint(:lon, :lat), 4326), true)"
                     ),
-                    {"city_id": city_id, "ward_id": ward_id, "lon": lon, "lat": lat},
+                    {"city_id": city_id, "ward_id": ward_id, "lon": sample_lon, "lat": sample_lat},
+                )
+            else:
+                connection.execute(
+                    text(
+                        "UPDATE dustbins SET point = ST_SetSRID(ST_MakePoint(:lon, :lat), 4326) "
+                        "WHERE id = :id AND is_demo = true"
+                    ),
+                    {"id": exists[0], "lon": sample_lon, "lat": sample_lat},
                 )
 
         email = os.getenv("CIVICPULSE_ADMIN_EMAIL", "").strip().lower()

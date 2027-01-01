@@ -74,10 +74,9 @@ h1 { color: var(--navy); font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.05;
 .demo-actions { padding-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .demo-actions p { width: 100%; }
 .demo-actions button { border: 1px solid var(--blue); background: white; color: var(--blue); border-radius: 8px; padding: 10px 12px; font: inherit; cursor: pointer; }
-.fallback-map { position: relative; background-color: #e8f2f5; background-image: linear-gradient(#c8dfe5 1px, transparent 1px), linear-gradient(90deg, #c8dfe5 1px, transparent 1px); background-size: 10% 10%; }
-.fallback-label { position: absolute; top: 8px; left: 12px; right: 50px; z-index: 1; background: #ffffffde; border-radius: 6px; padding: 8px; font-size: 0.85rem; }
-.fallback-pin { position: absolute; z-index: 3; transform: translate(-50%, -50%); border: 3px solid white; border-radius: 50%; background: #dc3b46; color: white; box-shadow: 0 2px 12px #1236; width: 42px; height: 42px; font-size: 24px; cursor: grab; touch-action: none; }
-.fallback-bin { position: absolute; transform: translate(-50%, -50%); z-index: 2; }
+.issue-pin { display: grid; place-items: center; width: 40px; height: 40px; border: 3px solid white; border-radius: 50%; background: #dc3b46; color: white; box-shadow: 0 2px 12px #1236; font-size: 24px; cursor: grab; }
+.map-consent-button { display: block; margin-top: 12px; border: 1px solid var(--blue); border-radius: 8px; padding: 10px 14px; background: white; color: var(--blue); font: inherit; font-weight: 700; cursor: pointer; }
+.issue-map .leaflet-control-attribution { background: #fffffff0; font-size: 12px; }
 
 @media (max-width: 540px) {
   .hero-card { padding: 24px; }

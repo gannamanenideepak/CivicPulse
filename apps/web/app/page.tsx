@@ -36,6 +36,7 @@ export default function HomePage() {
   const [lookupError, setLookupError] = useState(false);
   const [demoCity, setDemoCity] = useState<string | null>(null);
   const [confirmed, setConfirmed] = useState(false);
+  const [mapConsent, setMapConsent] = useState(false);
   const requestId = useRef(0);
 
   async function resolvePoint(nextPoint: Point, demo: string | null) {
@@ -65,6 +66,7 @@ export default function HomePage() {
     setPoint(null);
     setPlace(null);
     setDemoCity(null);
+    setMapConsent(false);
     setCoverage(null);
     navigator.geolocation.getCurrentPosition(
       async ({ coords }) => {
@@ -120,9 +122,14 @@ export default function HomePage() {
               {cityName && <p><strong>{t("city")}:</strong> {cityName}</p>}
               {wardName && <p><strong>{t("ward")}:</strong> {wardName}</p>}
               <p className="coverage-note">{t("mapHint")}</p>
-              <IssueMap key={demoCity ?? "live"} point={point} bins={coverage?.bins ?? []}
-                onMove={(moved) => void resolvePoint(moved, demoCity)} binLabel={t("bin")} fallbackLabel={t("fallbackMap")} />
-              {!process.env.NEXT_PUBLIC_MAP_STYLE_URL && <p className="coverage-note">{t("mapBackground")}</p>}
+              {!demoCity && !mapConsent && (
+                <button type="button" className="map-consent-button" onClick={() => setMapConsent(true)}>{t("loadMap")}</button>
+              )}
+              <IssueMap key={`${demoCity ?? "live"}-${demoCity || mapConsent ? "tiles" : "blank"}`}
+                point={point} bins={coverage?.bins ?? []}
+                onMove={(moved) => void resolvePoint(moved, demoCity)} binLabel={t("bin")}
+                mapLabel={t("mapLabel")} showTiles={Boolean(demoCity || mapConsent)} />
+              {!demoCity && !mapConsent && <p className="coverage-note">{t("mapPrivacy")}</p>}
               {coverage?.nearest_bin && <p>{t("nearestBin", { metres: coverage.nearest_bin.distance_m })} {coverage.nearest_bin.is_demo && t("sampleBin")}</p>}
               <button className="primary-button" disabled={!coverage || coverage.coverage === "unsupported" || lookupError}
                 onClick={() => setConfirmed(true)}>{t("confirmPin")}</button>
