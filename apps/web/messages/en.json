@@ -28,7 +28,7 @@
     "account": "Sign in or create an account"
     ,"accuracy": "GPS accuracy: about {metres} m"
     ,"lookupError": "Could not check service coverage. Try again when the API is running."
-    ,"demoBanner": "DEMO PREVIEW — Sample location and sample bins. No complaint can be submitted."
+    ,"demoBanner": "DEMO PREVIEW — Sample location and bins. Reports here are local test records only."
     ,"city": "City"
     ,"ward": "Ward"
     ,"mapHint": "Drag the red pin to the issue location. Square markers show registered bins."
@@ -37,8 +37,9 @@
     ,"nearestBin": "Nearest listed bin: {metres} m away."
     ,"sampleBin": "Sample data; do not use for disposal."
     ,"confirmPin": "Confirm issue location"
-    ,"demoConfirmed": "Sample location confirmed. Reporting starts in Week 4."
-    ,"confirmed": "Location confirmed. Reporting starts in Week 4."
+    ,"demoConfirmed": "Sample location confirmed. You can create a local test report."
+    ,"confirmed": "Location confirmed. You can start a report."
+    ,"startReport": "Start report"
     ,"demoIntro": "Developers: preview with sample coordinates after granting GPS access."
     ,"sampleHyderabad": "Preview Hyderabad"
     ,"sampleVijayawada": "Preview Vijayawada"
@@ -64,10 +65,46 @@
   "citizen": {
     "title": "Citizen area",
     "welcome": "Signed in as {email}",
-    "intro": "Your account is ready. The location map and complaint form are scheduled for the next build.",
+    "intro": "Your account is ready. Confirm an issue location to create a report.",
+    "newReport": "Choose issue location",
+    "resumeReport": "Continue confirmed report",
+    "findReport": "Find a report by complaint ID",
+    "openReport": "Open report",
     "cities": "Pilot city records",
     "unverified": "Service boundary pending verification",
     "catalogError": "City information is unavailable."
+  },
+  "report": {
+    "title": "Report a civic issue",
+    "reviewTitle": "Review your report",
+    "missingLocation": "Confirm the issue location on the map first.",
+    "chooseLocation": "Open location map",
+    "location": "{city} · {ward}",
+    "category": "Issue type",
+    "categories": {"other": "Other issue", "garbage": "Garbage or litter", "full_bin": "Full dustbin", "road": "Road damage", "drainage": "Drainage", "streetlight": "Streetlight"},
+    "photo": "Take or upload a photo",
+    "previewAlt": "Photo attached to this report",
+    "description": "Description",
+    "descriptionHint": "Describe the problem in English or Telugu (optional)",
+    "optionalHint": "A photo or description is enough. Voice input comes later.",
+    "needEvidence": "Add a photo or description.",
+    "review": "Review report",
+    "none": "No description",
+    "confirmLocation": "The report will use the location you confirmed on the map.",
+    "edit": "Edit",
+    "submit": "Submit report",
+    "coverageError": "This location is not currently eligible. Return to the map and confirm it again.",
+    "submitError": "Could not submit the report. Please try again.",
+    "photoError": "Use a JPEG, PNG or WebP photo. The compressed photo must be under 5 MB.",
+    "success": "Report saved",
+    "saved": "Keep this complaint ID to reopen your report.",
+    "view": "View report",
+    "demoWarning": "LOCAL DEMO — This test report is not sent to a city or government office.",
+    "detailTitle": "Your report",
+    "notFound": "This report was not found in your account.",
+    "status": "Status",
+    "locationLabel": "Location",
+    "timeline": "Timeline"
   },
   "admin": {
     "title": "Admin area",

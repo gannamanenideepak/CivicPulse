@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { LanguageSwitch } from "../components/language-switch";
 import { apiFetch } from "../lib/api";
 import { signOut, useProtected } from "../lib/use-protected";
@@ -17,6 +17,7 @@ export default function CitizenPage() {
   const { user, loading } = useProtected("citizen");
   const [cities, setCities] = useState<City[]>([]);
   const [error, setError] = useState(false);
+  const [reference, setReference] = useState("");
 
   useEffect(() => {
     if (!user) return;
@@ -41,6 +42,17 @@ export default function CitizenPage() {
         <h1>{t("title")}</h1>
         <p className="subtitle">{t("welcome", { email: user.email })}</p>
         <p>{t("intro")}</p>
+        <Link className="primary-button action-link" href="/">{t("newReport")}</Link>
+        <Link className="text-link" href="/citizen/report">{t("resumeReport")}</Link>
+        <form className="auth-form" onSubmit={(event: FormEvent<HTMLFormElement>) => {
+          event.preventDefault();
+          const code = reference.trim().toUpperCase();
+          if (/^CP-\d{6,}$/.test(code)) window.location.assign(`/citizen/complaints/${code}`);
+        }}>
+          <label htmlFor="reference">{t("findReport")}</label>
+          <input id="reference" value={reference} onChange={(event) => setReference(event.target.value)} placeholder="CP-000001" maxLength={30} />
+          <button className="map-consent-button" type="submit">{t("openReport")}</button>
+        </form>
         <h2>{t("cities")}</h2>
         {error && <p role="alert">{t("catalogError")}</p>}
         <ul className="city-list">

@@ -19,6 +19,7 @@ from .auth import (
     verify_password,
 )
 from .db import get_engine
+from .complaints import router as complaints_router
 from .locations import router as locations_router
 
 app = FastAPI(
@@ -27,6 +28,7 @@ app = FastAPI(
     description="Location-aware civic complaint and accountability API",
 )
 app.include_router(locations_router)
+app.include_router(complaints_router)
 
 allowed_origins = [
     origin.strip()
