@@ -100,6 +100,12 @@ export default function HomePage() {
   const wardName = coverage && (language === "te" ? coverage.ward_name_te : coverage.ward_name_en);
   const placeLabel = place && [place.area, place.city].filter(Boolean).join(", ");
 
+  function continueToReport() {
+    if (!point || !coverage || coverage.coverage === "unsupported" || lookupError) return;
+    sessionStorage.setItem("civicpulse-report-point", JSON.stringify({ ...point, demo_city: demoCity, city: coverage.city, ward: coverage.ward }));
+    window.location.assign("/citizen/report");
+  }
+
   return (
     <main className="page-shell">
       <section className="hero-card location-card">
@@ -133,7 +139,10 @@ export default function HomePage() {
               {coverage?.nearest_bin && <p>{t("nearestBin", { metres: coverage.nearest_bin.distance_m })} {coverage.nearest_bin.is_demo && t("sampleBin")}</p>}
               <button className="primary-button" disabled={!coverage || coverage.coverage === "unsupported" || lookupError}
                 onClick={() => setConfirmed(true)}>{t("confirmPin")}</button>
-              {confirmed && <p className="place-name">{coverage?.coverage === "demo" ? t("demoConfirmed") : t("confirmed")}</p>}
+              {confirmed && <>
+                <p className="place-name">{coverage?.coverage === "demo" ? t("demoConfirmed") : t("confirmed")}</p>
+                <button className="primary-button" type="button" onClick={continueToReport}>{t("startReport")}</button>
+              </>}
               {process.env.NODE_ENV === "development" && !demoCity && (
                 <div className="demo-actions"><p>{t("demoIntro")}</p>
                   <button onClick={() => void startDemo("ghmc-hyderabad")}>{t("sampleHyderabad")}</button>
